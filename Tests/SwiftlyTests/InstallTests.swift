@@ -5,6 +5,15 @@ import SystemPackage
 import Testing
 
 @Suite struct InstallTests {
+    @Test func postInstallScriptWriteErrorIdentifiesDestination() throws {
+        let path = fs.mktemp() / "post-install.sh"
+        let error = try #require(throws: SwiftlyError.self) {
+            try Install.writePostInstallScript("echo hello", to: path)
+        }
+        #expect(error.message.contains("write the post-install script"))
+        #expect(error.message.contains(path.string))
+    }
+
     /// Tests that `swiftly install latest` successfully installs the latest stable release of Swift.
     ///
     /// It stops short of verifying that it actually installs the _most_ recently released version, which is the intended

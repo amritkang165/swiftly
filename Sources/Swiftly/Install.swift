@@ -138,9 +138,15 @@ struct Install: SwiftlyCommand {
                     """)
             }
 
-            try Data(postInstallScript.utf8).write(
-                to: postInstallFile, options: .atomic
-            )
+            try Self.writePostInstallScript(postInstallScript, to: postInstallFile)
+        }
+    }
+
+    static func writePostInstallScript(_ script: String, to path: FilePath) throws {
+        do {
+            try Data(script.utf8).write(to: path, options: .atomic)
+        } catch {
+            throw SwiftlyError(message: "Could not write the post-install script to '\(path)'. \(error.localizedDescription)")
         }
     }
 

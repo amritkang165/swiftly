@@ -1,5 +1,4 @@
 import ArgumentParser
-import Foundation
 import SwiftlyCore
 import SystemPackage
 
@@ -142,7 +141,7 @@ struct Update: SwiftlyCommand {
                 """)
             }
 
-            try Data(postInstallScript.utf8).write(to: postInstallFile, options: .atomic)
+            try Install.writePostInstallScript(postInstallScript, to: postInstallFile)
         }
 
         if pathChanged {
